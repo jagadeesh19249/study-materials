@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Materials — Classes 1–12</title>
+  <meta name="description" content="Offline-ready searchable portal for school study materials (Classes 1 to 12)." />
+  <style>
+    :root{
+      --bg:#f8fafc; --card:#ffffff; --muted:#6b7280; --accent:#06b6d4; --border:#e6edf3; --text:#0f172a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;color:var(--text);background:linear-gradient(180deg,#f8fafc 0%, #eef2f7 100%);padding:18px}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;gap:14px}
+    h1{margin:0;font-size:20px}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+    input[type=search],select{padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card);min-width:160px}
+    button{padding:10px 12px;border-radius:10px;border:none;background:var(--accent);color:white;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+    .card{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{font-size:12px;padding:6px 8px;border-radius:999px;background:#f1f5f9;color:var(--muted);border:1px solid var(--border)}
+    .actions{display:flex;gap:8px;margin-top:6px}
+    .btn-link{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent);text-decoration:none}
+    .empty{padding:20px;border-radius:12px;text-align:center;color:var(--muted);border:1px dashed var(--border)}
+    footer{margin-top:20px;color:var(--muted);font-size:13px}
+    @media(max-width:600px){header{flex-direction:column;align-items:flex-start} .controls{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <svg width="36"height="36"viewBox="0 0 24 24"fill="none"aria-hidden="true"><path d="M3 7v13a1 1 0 0 0 1 1h16V7" stroke="currentColor" stroke-width="1.2"/><path d="M7 3h10v4H7z" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div>
+        <h1>Study Materials — Classes 1 to 12</h1>
+        <div style="color:var(--muted);font-size:13px">Search, filter and open materials. Works offline once opened in browser.</div>
+      </div>
+    </header>
+
+    <div class="controls" role="search" aria-label="Search materials">
+      <input id="q" type="search" placeholder="Search title, topic, tags (e.g., Fractions, Photosynthesis)" aria-label="Search" />
+      <select id="grade">
+        <option value="">All Classes</option>
+      </select>
+      <select id="subject">
+        <option value="">All Subjects</option>
+      </select>
+      <select id="type">
+        <option value="">All Types</option>
+        <option value="Notes">Notes</option>
+        <option value="Textbook">Textbook</option>
+        <option value="Syllabus">Syllabus</option>
+        <option value="Question Papers">Question Papers</option>
+        <option value="Workbook">Workbook</option>
+        <option value="Presentation">Presentation</option>
+      </select>
+      <button id="reset">Reset</button>
+    </div>
+
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0;font-size:16px">Results</h2>
+        <div id="count" style="color:var(--muted);font-size:13px">0 items</div>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite" style="margin-top:12px"></div>
+      <div id="empty" class="empty" style="display:none;margin-top:12px">No materials found — try another filter.</div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3 style="margin:0 0 8px 0">How to add materials</h3>
+      <div class="card">
+        <p style="margin:0 0 8px 0;color:var(--muted);font-size:14px">Open the <code>DATA</code> array in the bottom of this file and append objects for each material. Each item must include <code>grade</code>, <code>subject</code>, <code>title</code>, <code>type</code>, <code>year</code> and <code>url</code>.</p>
+        <pre style="background:#f8fafc;padding:8px;border-radius:8px;border:1px solid var(--border);color:var(--muted);">{
+  grade: '10',
+  subject: 'Mathematics',
+  title: 'Algebra — Chapter Notes',
+  type: 'Notes',
+  year: 2024,
+  url: 'files/algebra-chapter.pdf',
+  tags: ['CBSE','NCERT']
+}</pre>
+        <p style="margin:0;color:var(--muted);font-size:13px">You can host files locally (next to this HTML) or use publicly shareable links (Google Drive/Dropbox). For Google Drive use the file's direct download link.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>Made for: Classes 1–12 • Editable JSON dataset • Bookmarks stored in browser</div>
+      <div style="margin-top:6px">Tip: To bulk-add NCERT textbooks or past papers, ask me and I can prefill the dataset for specific boards (CBSE/ICSE/State boards).</div>
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Sample dataset: Classes 1-12 (edit/extend) ----------
+    const DATA = [
+      // Lower primary
+      { grade: '1', subject: 'Mathematics', title: 'Numbers 1–100 Workbook', type: 'Workbook', year: 2023, url: '#', tags: ['CBSE'] },
+      { grade: '2', subject: 'English', title: 'Phonics & Reading Practice', type: 'Workbook', year: 2022, url: '#', tags: [] },
+      { grade: '3', subject: 'Environmental Science', title: 'Plants & Animals Notes', type: 'Notes', year: 2024, url: '#', tags: [] },
+
+      // Upper primary
+      { grade: '5', subject: 'Mathematics', title: 'Fractions & Decimals — Practice', type: 'Workbook', year: 2024, url: '#', tags: ['NCERT'] },
+      { grade: '6', subject: 'Science', title: 'Food & Nutrition — Notes', type: 'Notes', year: 2023, url: '#', tags: [] },
+
+      // Secondary
+      { grade: '9', subject: 'Mathematics', title: 'Algebra: Linear Equations', type: 'Notes', year: 2025, url: '#', tags: ['CBSE'] },
+      { grade: '10', subject: 'Science', title: 'Physics: Light — Revision Sheet', type: 'Notes', year: 2025, url: '#', tags: ['CBSE'] },
+
+      // Higher secondary
+      { grade: '11', subject: 'Physics', title: 'Mechanics — Chapter Notes', type: 'Notes', year: 2025, url: '#', tags: ['NCERT'] },
+      { grade: '12', subject: 'Mathematics', title: 'Calculus Quick Revision', type: 'Presentation', year: 2024, url: '#', tags: ['JEE'] },
+      { grade: '12', subject: 'Chemistry', title: 'Organic Chemistry Problem Set', type: 'Workbook', year: 2025, url: '#', tags: [] }
+    ];
+
+    const SUGGESTED_SUBJECTS = [
+      'Mathematics','Science','Physics','Chemistry','Biology','English','Hindi','Social Science','History','Geography','Civics','Computer Science','EVS'
+    ];
+
+    // DOM refs
+    const grid = document.getElementById('grid');
+    const empty = document.getElementById('empty');
+    const count = document.getElementById('count');
+    const q = document.getElementById('q');
+    const gradeSel = document.getElementById('grade');
+    const subjectSel = document.getElementById('subject');
+    const typeSel = document.getElementById('type');
+    const reset = document.getElementById('reset');
+
+    // populate grade and subjects
+    function initSelectors(){
+      gradeSel.innerHTML = '<option value="">All Classes</option>' + Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+      subjectSel.innerHTML = '<option value="">All Subjects</option>' + SUGGESTED_SUBJECTS.map(s=>`<option value="${s}">${s}</option>`).join('');
+    }
+
+    function uid(item){ return [item.grade,item.subject,item.title].join('|'); }
+
+    // Bookmarks (stored as array of ids)
+    const loadBookmarks = ()=> new Set(JSON.parse(localStorage.getItem('sm_bookmarks')||'[]'));
+    const saveBookmarks = s => localStorage.setItem('sm_bookmarks', JSON.stringify([...s]));
+    let bookmarks = loadBookmarks();
+
+    function render(items){
+      grid.innerHTML = '';
+      if(!items.length){ empty.style.display='block'; count.textContent='0 items'; return; }
+      empty.style.display='none'; count.textContent = `${items.length} item${items.length>1?'s':''}`;
+      for(const it of items){
+        const card = document.createElement('div'); card.className='card';
+        const id = uid(it);
+        card.innerHTML = `
+          <div class="meta">
+            <span class="chip">Class ${it.grade}</span>
+            <span class="chip">${it.subject}</span>
+            <span class="chip">${it.type||''}</span>
+          </div>
+          <h3 style="margin:0;font-size:15px">${it.title}</h3>
+          <div style="color:var(--muted);font-size:13px">${it.year||''} ${it.tags?('- '+it.tags.join(', ')) : ''}</div>
+          <div class="actions">
+            <a class="btn-link" href="${it.url}" target="_blank" rel="noopener">Open</a>
+            <button class="btn-link" data-action="bookmark" data-id="${id}">${bookmarks.has(id)?'★ Bookmarked':'☆ Bookmark'}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+        card.querySelector('[data-action="bookmark"]').addEventListener('click', (e)=>{
+          const idd = e.currentTarget.getAttribute('data-id');
+          if(bookmarks.has(idd)) bookmarks.delete(idd); else bookmarks.add(idd);
+          saveBookmarks(bookmarks); e.currentTarget.textContent = bookmarks.has(idd)?'★ Bookmarked':'☆ Bookmark';
+        });
+      }
+    }
+
+    function filter(){
+      const query = q.value.trim().toLowerCase();
+      const grade = gradeSel.value; const subject = subjectSel.value; const type = typeSel.value;
+      let items = DATA.slice();
+      if(grade) items = items.filter(i=>i.grade===grade);
+      if(subject) items = items.filter(i=> (i.subject||'').toLowerCase() === subject.toLowerCase());
+      if(type) items = items.filter(i=> (i.type||'').toLowerCase() === type.toLowerCase());
+      if(query) items = items.filter(i=> ([i.title,i.subject,(i.tags||[]).join(' '),i.type].join(' ').toLowerCase()).includes(query));
+      render(items);
+    }
+
+    // events
+    [q,gradeSel,subjectSel,typeSel].forEach(el=>el.addEventListener('input', filter));
+    reset.addEventListen
